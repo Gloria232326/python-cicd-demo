@@ -43,4 +43,4 @@ python -m build
 
 - 触发：push / pull_request 到 `main`、`master`
 - 矩阵：Python 3.10 / 3.11 / 3.12 / 3.13
-- 步骤：检出代码 → 安装依赖并启用 pip 缓存 → 语法检查 → `pytest` 测试 → `python -m build` 打包 → 上传 `dist/` 构建产物
+- 步骤：检出代码 → 安装依赖并启用 pip 缓存 → `ruff check` 代码检查 → 语法检查 → `python -m pytest` 测试 → `python -m build` 打包 → 上传 `dist/` 构建产物
