@@ -39,8 +39,25 @@ python -m pytest -q
 python -m build
 ```
 
+### 小册 E2E 自动化测试（e2e/）
+
+针对「每日待办小册」线上页面的 12 个核心场景自动化测试，默认访问
+`https://gloria232326.github.io/weekly-todo-booklet/`，可通过 `BOOKLET_URL` 覆盖：
+
+| 链路 | 场景编号 | 覆盖内容 |
+| --- | --- | --- |
+| 本周记录 | A1 / A2 / A3 / A5 / A7 / A9 | 当周渲染、添加、勾选完成、删除、跨周隔离、localStorage 持久化 |
+| 历史记录 | B1 / B2 / B3 | 标签切换、按周倒序归档、只读约束 |
+| JSON 备份 | C1 / C2 / C3 | 导出、导入合并去重、非法文件处理 |
+
+```bash
+python -m pip install -r requirements-e2e.txt
+python -m playwright install chromium   # 首次运行；本机有 Edge 时自动复用
+python -m pytest -q e2e
+```
+
 ## CI 流水线（.github/workflows/python-ci.yml）
 
 - 触发：push / pull_request 到 `main`、`master`
-- 矩阵：Python 3.10 / 3.11 / 3.12 / 3.13
-- 步骤：检出代码 → 安装依赖并启用 pip 缓存 → `ruff check` 代码检查 → 语法检查 → `python -m pytest` 测试 → `python -m build` 打包 → 上传 `dist/` 构建产物
+- `build-and-test` 矩阵：Python 3.10 / 3.11 / 3.12 / 3.13，检出代码 → 安装依赖并启用 pip 缓存 → `ruff check` 代码检查 → 语法检查 → `python -m pytest` 测试 → `python -m build` 打包 → 上传 `dist/` 构建产物
+- `e2e-todo-booklet` 独立 Job：Python 3.12 + Playwright Chromium，对小册线上页面执行 12 个核心场景 E2E 测试
