@@ -221,13 +221,10 @@ def test_c3_invalid_import(page: Page, tmp_path: Path) -> None:
     add_todo(page, 0, "保留任务")
     bad_file = tmp_path / "bad.json"
     bad_file.write_text("{not valid json", encoding="utf-8")
-    dialogs: list[str] = []
-
-    def handle_dialog(dialog: Any) -> None:
-        dialogs.append(dialog.message)
-        dialog.accept()
-
-    page.on("dialog", handle_dialog)
-    page.locator("#importFile").set_input_files(str(bad_file))
-    assert len(dialogs) == 1 and "导入失败" in dialogs[0]
+    with page.expect_event("dialog") as dialog_info:
+        page.locator("#importFile").set_input_files(str(bad_file))
+    dialog = dialog_info.value
+    message = dialog.message
+    dialog.accept()
+    assert "导入失败" in message
     assert page.locator(".day").nth(0).locator(".todo .text").all_text_contents() == ["保留任务"]
