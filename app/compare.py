@@ -46,7 +46,7 @@ def main() -> None:
     print(f"n={args.size}, seed={args.seed}")
     print(f"{'algorithm':<12}{'time (s)':>12}  {'ok':>4}")
     for name, (elapsed, output) in results.items():
-        print(f"{name:<12}{elapsed:>12.6f}  {str(output == expected):>4}")
+        print(f"{name:<12}{elapsed:>12.6f}  {output == expected!s:>4}")
 
 
 if __name__ == "__main__":
