@@ -16,7 +16,7 @@ print(sort_array([3, 8, 1, 6, 9, 2, 7, 4, 5]))
 
 ```bash
 python -m pip install -r requirements.txt
-pytest -q
+python -m pytest -q
 python -m build
 ```
 
